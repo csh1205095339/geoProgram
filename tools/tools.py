@@ -50,7 +50,7 @@ def get_baidu_sign(plain_text, timestamp = int(time.time()*1000)):
     key = b'euaaouseoyauwkyg'  # 16 字节密钥（AES-128）
     iv = b'1234567887654321'  # 16 字节 IV
     ct = aes_encrypt(plain_text, key, iv)
-    result = str(timestamp-int(288000 * random.random())) + '_' + str(timestamp) + '_' + ct
+    result = str(timestamp-int(2000 * random.random())) + '_' + str(timestamp) + '_' + ct
     return result
 
 
@@ -150,11 +150,6 @@ def from_base32_fraction(base32_str):
         num += base32_map[char] * (32 ** -(i + 1))  # 每个字符乘以 32^(-位置)
 
     return num
-
-# 示例：将 '0.h08fi6092i41' 还原为数字
-base32_fraction = '0.d93nda6cqo8'
-original_number = from_base32_fraction(base32_fraction)
-print(original_number)
 
 def get_d0(timestamp = None):
     random_num = random.random()
