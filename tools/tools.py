@@ -37,6 +37,18 @@ def wrapper_kimi_body(t):
 
     return bytes(bytes_array) + body_bytes
 
+def ana_kimi_body(t):
+    length = 0
+    result = []
+    while 5+length == len(t)-1:
+        # 提取前五个字节
+        length_bytes = t[1:5]
+        # 将字节转换为整数（大端字节序）
+        length = int.from_bytes(length_bytes, byteorder='big')
+        # 提取实际的 body 内容
+        body_bytes = t[5:5 + length]
+        result.append(body_bytes)
+    return result
 
 def generate_random_string(length):
     # 定义可以使用的字符集（包括字母和数字）
@@ -50,7 +62,18 @@ def get_baidu_sign(plain_text, timestamp = int(time.time()*1000)):
     key = b'euaaouseoyauwkyg'  # 16 字节密钥（AES-128）
     iv = b'1234567887654321'  # 16 字节 IV
     ct = aes_encrypt(plain_text, key, iv)
-    result = str(timestamp-int(2000 * random.random())) + '_' + str(timestamp) + '_' + ct
+    import datetime
+
+    # 获取今天的日期
+    today = datetime.date.today()
+
+    # 构造今天中午 11 点的时间（时: 11, 分: 00, 秒: 00）
+    noon_time = datetime.datetime.combine(today, datetime.time(11, 0, 0))
+
+    # 获取当天中午 11 点的时间戳（单位：秒）
+    noon_timestamp = int(noon_time.timestamp()*1000)
+    result = '1762484406832' + '_' + str(timestamp) + '_' + ct
+    # result = '1762916400000' + '_' + str(timestamp) + '_' + ct
     return result
 
 
@@ -142,8 +165,7 @@ def from_base32_fraction(base32_str):
     digits = "0123456789abcdefghijklmnopqrstuvwxyz"
     base32_map = {char: i for i, char in enumerate(digits)}  # 创建字符到数字的映射
 
-    # 去掉前面的 '0.'
-    fraction_str = base32_str[2:]
+    fraction_str = base32_str[:]
 
     num = 0.0
     for i, char in enumerate(fraction_str):
@@ -158,17 +180,21 @@ def get_d0(timestamp = None):
     result = part_1 + part_2
     return result
 
+
+
 if __name__ == '__main__':
-    # 自定义密钥和 IV
-    key = b'euaaouseoyauwkyg'  # 16 字节密钥（AES-128）
-    iv = b'1234567887654321'  # 16 字节 IV
-    dec_text = aes_decrypt(ct="qkdGa7zZjd+yz/3DJc/rtSmG/56xv4cZZpbmyCKl7b2VpyvJgMC41XQNQxHk/psYgBv2rXdKq6c1qPkttMqFpBAtZ8YMMtWzvHEhF1+Ilqpebqq7us72OlnPXCXXBNERuaRcQtGMbiEQvT61zy9fmG/zj99/Rqzt+6LyjwbmwQ43Qv1q5GKbHgL2BPDWPWFU0FS82p4X7v3MwPDU/TCeJii9QAfrRk0ROjw4YJ5tDiU/OQ6pYpws5sBNARN7C04QG9Uc/Gs/bqF2xMaxg7quyBZF1jxh5GGvFsbZlYzt8rhaZy/KJ4Y06LCLlCnoma7QuH4TaAMmSkEE/L9VZ8oymVg/9wrGfB2MJeNzl2hWHaZGv7wJxV9QIXshGL5/WVXR7FD6qZE8jZAnZoHlgIfrojB2MVg9KaSDbB0W2BMcHw/p2avvPIhjLqlIouXBUpjdJhNRw/xMR8iYrzTWWfMhUYZfZYsn9IYULKtPM0rxfD8=", key=key, iv=iv)
-    dec_text2 = aes_decrypt(ct="2AaBKDyMgbjSp/w/x1vZf8Yq1BPvxMjJe7vJVkt5M3wQ/ws65/7TbvYyCTJZonf1B5mIwt/zOTmWtdlCy3vnj9qaeC2aGjjg37rZpMrXFt/b8LiIVFp3nRHI5Krym4DRpY3UW/Wl3sNOxwOBi75+qx6XwaPO5UBDYiKIUKSNszBN4l14xMAQCCviVl8AOySSD8S+HR7Khz4tkYeEBvgKrsVNylvu14o9OWnFGoLBMRiIz5NgHoG0f14zIHwMuZTpkNRBvbrC0cLpyHGDNksBvfhZk11FZ3AAMsOJbzXrEGGC5ZS+sCfttoKOOWdxlp1i7Aqc9yH3zrYsqGTM2dFRJTXNcW+KxA440UMvNYpqmHzNtx/dYZ5JOqz6Er/iomVUvgRhHWomfnpJpLD5CdWJuKxcUUQTM/kZbrfbk9J9Br5mdyvb4aN7IPZllHIAAAFb40y/Qd2xcaOCguAEPLoJeubv4VngMRAuHhC3PuQZ6lk=", key=key, iv=iv)
-    print(dec_text)
-    print(dec_text2)
-    pass
+    # # 自定义密钥和 IV
+    # key = b'euaaouseoyauwkyg'  # 16 字节密钥（AES-128）
+    # iv = b'1234567887654321'  # 16 字节 IV
+    # dec_text = aes_decrypt(ct="qkdGa7zZjd+yz/3DJc/rtSmG/56xv4cZZpbmyCKl7b2VpyvJgMC41XQNQxHk/psYgBv2rXdKq6c1qPkttMqFpBAtZ8YMMtWzvHEhF1+Ilqpebqq7us72OlnPXCXXBNERuaRcQtGMbiEQvT61zy9fmG/zj99/Rqzt+6LyjwbmwQ43Qv1q5GKbHgL2BPDWPWFU0FS82p4X7v3MwPDU/TCeJii9QAfrRk0ROjw4YJ5tDiU/OQ6pYpws5sBNARN7C04QG9Uc/Gs/bqF2xMaxg7quyBZF1jxh5GGvFsbZlYzt8rhaZy/KJ4Y06LCLlCnoma7QuH4TaAMmSkEE/L9VZ8oymVg/9wrGfB2MJeNzl2hWHaZGv7wJxV9QIXshGL5/WVXR7FD6qZE8jZAnZoHlgIfrojB2MVg9KaSDbB0W2BMcHw/p2avvPIhjLqlIouXBUpjdJhNRw/xMR8iYrzTWWfMhUYZfZYsn9IYULKtPM0rxfD8=", key=key, iv=iv)
+    # dec_text2 = aes_decrypt(ct="2AaBKDyMgbjSp/w/x1vZf8Yq1BPvxMjJe7vJVkt5M3wQ/ws65/7TbvYyCTJZonf1B5mIwt/zOTmWtdlCy3vnj9qaeC2aGjjg37rZpMrXFt/b8LiIVFp3nRHI5Krym4DRpY3UW/Wl3sNOxwOBi75+qx6XwaPO5UBDYiKIUKSNszBN4l14xMAQCCviVl8AOySSD8S+HR7Khz4tkYeEBvgKrsVNylvu14o9OWnFGoLBMRiIz5NgHoG0f14zIHwMuZTpkNRBvbrC0cLpyHGDNksBvfhZk11FZ3AAMsOJbzXrEGGC5ZS+sCfttoKOOWdxlp1i7Aqc9yH3zrYsqGTM2dFRJTXNcW+KxA440UMvNYpqmHzNtx/dYZ5JOqz6Er/iomVUvgRhHWomfnpJpLD5CdWJuKxcUUQTM/kZbrfbk9J9Br5mdyvb4aN7IPZllHIAAAFb40y/Qd2xcaOCguAEPLoJeubv4VngMRAuHhC3PuQZ6lk=", key=key, iv=iv)
+    # print(dec_text)
+    # print(dec_text2)
+    # pass
+	# print(from_base32_fraction("74jletfr1o"))
+    # print(to_base32_fraction(0.22325655584705117))
 # if __name__ == '__main__':
 #     #     body = '{"scenario":"SCENARIO_K2","tools":[{"type":"TOOL_TYPE_SEARCH","search":{}}],"message":{"role":"user","blocks":[{"message_id":"","text":{"content":"test"}}],"scenario":"SCENARIO_K2"},"options":{"thinking":false}}'
 #     #     headers = get_kimi_header(body)
 #     #     print(headers)
-
+	pass

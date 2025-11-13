@@ -12,7 +12,7 @@ class KimiService(Service):
         headers = {
             "accept": "*/*",
             "accept-language": "zh-CN,zh;q=0.9",
-            "authorization": "Bearer eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJ1c2VyLWNlbnRlciIsImV4cCI6MTc2NDg0MjA4NSwiaWF0IjoxNzYyMjUwMDg1LCJqdGkiOiJkNDRzcXA5dG9vbWZvbnB1cjkzMCIsInR5cCI6ImFjY2VzcyIsImFwcF9pZCI6ImtpbWkiLCJzdWIiOiJjb2V2bzVoa3FxNHR0cm1kZjBuMCIsInNwYWNlX2lkIjoiY29ldm81aGtxcTR0dHJtZGYwbTAiLCJhYnN0cmFjdF91c2VyX2lkIjoiY29ldm81aGtxcTR0dHJtZGYwbGciLCJzc2lkIjoiMTczMTQzMzk0NTY0Njc5NTY0OSIsImRldmljZV9pZCI6Ijc1Njg4MDU2NDkyMjQ3NDk4MjgiLCJyZWdpb24iOiJjbiIsIm1lbWJlcnNoaXAiOnsibGV2ZWwiOjEwfX0.o0wWF_ea6JDfRcFLhsbkZaQfRGXqiN-KzPEH7iIDbiCpIw2xaPkokK2s7JDQgQItrpoARXM-w6KhNGy84M9arQ",
+            "authorization": "Bearer eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJ1c2VyLWNlbnRlciIsImV4cCI6MTc2NTM0NDEwNSwiaWF0IjoxNzYyNzUyMTA1LCJqdGkiOiJkNDhuY3FlNnM0dDR2cXNvazRkMCIsInR5cCI6ImFjY2VzcyIsImFwcF9pZCI6ImtpbWkiLCJkZXZpY2VfaWQiOiI3NTcwOTYyNjM3NjM1Mjg1MjUwIn0.prd2jELQYyebmixR6XSk2K_fdbXOiPOb8Olv1Cld6xj2xBalE3mv_2aYUVeV36UK6eIWwCxjReH66M8QyooRRA",
             "cache-control": "no-cache",
             "connect-protocol-version": "1",
             "content-type": "application/connect+json",

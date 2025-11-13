@@ -88,15 +88,15 @@ class WenxinService(Service):
         # 构造自定义头部
         if search_enabled:
             extra_file_name += "_search"
-        write_data = b""
-        yield '{"code":200,"message":'
+        # write_data = b""
+        yield b'{"code":200,"message":'
         for chunk in response.iter_content(chunk_size=1024):
             if chunk:
-                write_data += chunk
+                # write_data += chunk
                 yield chunk
-        yield '}'
-        with open("../wenxinyiyan/wenxinyiyan" + extra_file_name + ".txt", "wb") as f:
-            f.write(write_data)
+        yield b'}'
+        # with open("../wenxinyiyan/wenxinyiyan" + extra_file_name + ".txt", "wb") as f:
+        #     f.write(write_data)
         # # 检查响应状态码
         # while count < times:
         #     # 发送 POST 请求
